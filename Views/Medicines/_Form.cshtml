@@ -1,0 +1,79 @@
+@* Fields shared by Create and Edit. Model: Medicine. ViewData["IsEdit"] controls the quantity field. *@
+@model Medicine
+@{ bool isEdit = ViewData["IsEdit"] as bool? ?? false; }
+<div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="GenericName" class="form-label"></label>
+        <input asp-for="GenericName" class="form-control" />
+        <span asp-validation-for="GenericName" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Sku" class="form-label"></label>
+        <input asp-for="Sku" class="form-control text-uppercase" />
+        <span asp-validation-for="Sku" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="DosageForm" class="form-label"></label>
+        <select asp-for="DosageForm" asp-items="Html.GetEnumSelectList<DosageForm>()" class="form-select"></select>
+        <span asp-validation-for="DosageForm" class="text-danger"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Strength" class="form-label"></label>
+        <input asp-for="Strength" class="form-control" placeholder="e.g. 500 mg" />
+        <span asp-validation-for="Strength" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" asp-items="(SelectList)ViewBag.Categories" class="form-select">
+            <option value="0">-- Select category --</option>
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="SupplierId" class="form-label"></label>
+        <select asp-for="SupplierId" asp-items="(SelectList)ViewBag.Suppliers" class="form-select">
+            <option value="0">-- Select supplier --</option>
+        </select>
+        <span asp-validation-for="SupplierId" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="UnitPrice" class="form-label"></label>
+        <input asp-for="UnitPrice" class="form-control" type="number" step="0.01" min="0.01" />
+        <span asp-validation-for="UnitPrice" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="QuantityInStock" class="form-label"></label>
+        @if (isEdit)
+        {
+            <input class="form-control" value="@Model.QuantityInStock" disabled />
+            <div class="form-text">Change stock on the <a asp-controller="StockTransactions" asp-action="Create" asp-route-medicineId="@Model.MedicineId">Stock movements</a> screen.</div>
+        }
+        else
+        {
+            <input asp-for="QuantityInStock" class="form-control" type="number" min="0" />
+            <span asp-validation-for="QuantityInStock" class="text-danger"></span>
+        }
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ReorderLevel" class="form-label"></label>
+        <input asp-for="ReorderLevel" class="form-control" type="number" min="0" />
+        <span asp-validation-for="ReorderLevel" class="text-danger"></span>
+    </div>
+    <div class="col-md-3">
+        <label asp-for="ExpiryDate" class="form-label"></label>
+        <input asp-for="ExpiryDate" class="form-control" type="date" />
+        <span asp-validation-for="ExpiryDate" class="text-danger"></span>
+    </div>
+    <div class="col-12">
+        <div class="form-check">
+            <input asp-for="RequiresPrescription" class="form-check-input" />
+            <label asp-for="RequiresPrescription" class="form-check-label"></label>
+        </div>
+    </div>
+</div>

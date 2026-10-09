@@ -1,0 +1,9 @@
+@model Supplier
+@{ ViewData["Title"] = "Edit supplier"; }
+<h1 class="h3 mb-3">Edit supplier</h1>
+<form asp-action="Edit" class="card card-body" style="max-width:720px">
+    <input type="hidden" asp-for="SupplierId" />
+    <partial name="_Form" model="Model" />
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-success">Save changes</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

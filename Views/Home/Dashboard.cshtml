@@ -1,0 +1,71 @@
+@model DashboardViewModel
+@{ ViewData["Title"] = "Dashboard"; var s = Model.Summary; }
+<h1 class="h3 mb-3">Dashboard</h1>
+
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3"><div class="card stat-card border-success"><div class="card-body"><div class="stat-label">Medicines</div><div class="stat-value">@s.MedicineCount</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card border-success"><div class="card-body"><div class="stat-label">Units in stock</div><div class="stat-value">@s.TotalUnits.ToString("N0")</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card border-success"><div class="card-body"><div class="stat-label">Stock value</div><div class="stat-value">@s.StockValue.ToString("C")</div></div></div></div>
+    <div class="col-6 col-lg-3"><div class="card stat-card border-danger"><div class="card-body"><div class="stat-label">Out of stock</div><div class="stat-value text-danger">@s.OutOfStockCount</div></div></div></div>
+    <div class="col-6 col-lg-4"><a class="text-decoration-none" asp-controller="Medicines" asp-action="Index" asp-route-Status="LowStock"><div class="card stat-card border-warning"><div class="card-body"><div class="stat-label">Low stock</div><div class="stat-value text-warning">@s.LowStockCount</div></div></div></a></div>
+    <div class="col-6 col-lg-4"><a class="text-decoration-none" asp-controller="Medicines" asp-action="Index" asp-route-Status="ExpiringSoon"><div class="card stat-card border-warning"><div class="card-body"><div class="stat-label">Expiring in @Model.ExpiryWarningDays days</div><div class="stat-value text-warning">@s.ExpiringSoonCount</div></div></div></a></div>
+    <div class="col-12 col-lg-4"><a class="text-decoration-none" asp-controller="Medicines" asp-action="Index" asp-route-Status="Expired"><div class="card stat-card border-danger"><div class="card-body"><div class="stat-label">Expired</div><div class="stat-value text-danger">@s.ExpiredCount</div></div></div></a></div>
+</div>
+
+<div class="mb-4 d-flex flex-wrap gap-2">
+    <a class="btn btn-success" asp-controller="StockTransactions" asp-action="Create">Record stock movement</a>
+    <a class="btn btn-outline-success" asp-controller="Medicines" asp-action="Create">Add medicine</a>
+    <a class="btn btn-outline-secondary" asp-controller="Reports" asp-action="Index">View reports</a>
+</div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card h-100"><div class="card-header fw-semibold">Needs re-ordering</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var m in Model.LowStock)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Medicines" asp-action="Details" asp-route-id="@m.MedicineId">@m.Name @m.Strength</a>
+                        <span>@m.QuantityInStock / @m.ReorderLevel</span>
+                    </li>
+                }
+                @if (!Model.LowStock.Any()) { <li class="list-group-item text-muted">Nothing is running low.</li> }
+            </ul>
+        </div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card h-100"><div class="card-header fw-semibold">Expiring soon</div>
+            <ul class="list-group list-group-flush">
+                @foreach (var m in Model.ExpiringSoon)
+                {
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        <a asp-controller="Medicines" asp-action="Details" asp-route-id="@m.MedicineId">@m.Name @m.Strength</a>
+                        <span>@m.ExpiryDate.ToString("yyyy-MM-dd")</span>
+                    </li>
+                }
+                @if (!Model.ExpiringSoon.Any()) { <li class="list-group-item text-muted">No medicines expire soon.</li> }
+            </ul>
+        </div>
+    </div>
+    <div class="col-12">
+        <div class="card"><div class="card-header fw-semibold">Latest stock movements</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0 align-middle">
+                    <thead><tr><th>When</th><th>Medicine</th><th>Type</th><th class="text-end">Qty</th><th>By</th></tr></thead>
+                    <tbody>
+                    @foreach (var t in Model.RecentTransactions)
+                    {
+                        <tr>
+                            <td>@t.TransactionDateUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                            <td>@t.Medicine?.Name</td>
+                            <td><partial name="_TypeBadge" model="t.Type" /></td>
+                            <td class="text-end">@t.Quantity</td>
+                            <td>@t.PerformedBy?.UserName</td>
+                        </tr>
+                    }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

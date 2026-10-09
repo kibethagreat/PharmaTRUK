@@ -1,0 +1,11 @@
+@model Category
+@{ ViewData["Title"] = "Delete category"; }
+<h1 class="h3 mb-3 text-danger">Delete category</h1>
+<div class="alert alert-warning">
+    Delete the category <strong>@Model.Name</strong>?
+    @if (Model.Medicines.Any()) { <br /><strong>It contains @Model.Medicines.Count medicine(s) and cannot be deleted until they are moved or removed.</strong> }
+</div>
+<form asp-action="Delete" asp-route-id="@Model.CategoryId" method="post">
+    <button type="submit" class="btn btn-danger" disabled="@(Model.Medicines.Any())">Yes, delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

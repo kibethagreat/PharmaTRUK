@@ -1,0 +1,30 @@
+@model IEnumerable<UserRoleViewModel>
+@{ ViewData["Title"] = "Users"; }
+<h1 class="h3 mb-3">User accounts</h1>
+<p class="text-muted">New registrations become <strong>Pharmacist</strong> automatically. Promote trusted staff to <strong>Admin</strong> here.</p>
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-light"><tr><th>Email</th><th>Role</th><th class="text-end">Change role</th></tr></thead>
+    <tbody>
+    @foreach (var u in Model)
+    {
+        <tr>
+            <td>@u.Email @if (u.IsCurrentUser) { <span class="badge bg-secondary">you</span> }</td>
+            <td><span class="badge @(u.Role == AppRoles.Admin ? "bg-warning text-dark" : "bg-success")">@u.Role</span></td>
+            <td class="text-end">
+                @if (!u.IsCurrentUser)
+                {
+                    <form asp-action="SetRole" method="post" class="d-inline-flex gap-2">
+                        <input type="hidden" name="id" value="@u.UserId" />
+                        <select name="role" class="form-select form-select-sm w-auto">
+                            @foreach (var r in AppRoles.All) { <option value="@r" selected="@(r == u.Role)">@r</option> }
+                        </select>
+                        <button type="submit" class="btn btn-sm btn-outline-primary">Save</button>
+                    </form>
+                }
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+</div>

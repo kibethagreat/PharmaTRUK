@@ -1,0 +1,53 @@
+@model MedicineDetailsViewModel
+@{ ViewData["Title"] = Model.Medicine.Name; ViewData["Warn"] = Model.ExpiryWarningDays; var m = Model.Medicine; }
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="h3 mb-0">@m.Name <small class="text-muted">@m.Strength</small></h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-success" asp-controller="StockTransactions" asp-action="Create" asp-route-medicineId="@m.MedicineId">Record stock movement</a>
+        <a class="btn btn-outline-primary" asp-action="Edit" asp-route-id="@m.MedicineId">Edit</a>
+        <a class="btn btn-outline-secondary" asp-action="Index">Back</a>
+    </div>
+</div>
+<div class="mb-3"><partial name="_StatusBadges" model="m" /></div>
+
+<div class="row g-3">
+    <div class="col-lg-6">
+        <div class="card h-100"><div class="card-body">
+            <dl class="row mb-0">
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.GenericName)</dt><dd class="col-sm-7">@(m.GenericName ?? "-")</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.Sku)</dt><dd class="col-sm-7">@m.Sku</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.DosageForm)</dt><dd class="col-sm-7">@m.DosageForm</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.CategoryId)</dt><dd class="col-sm-7">@m.Category?.Name</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.SupplierId)</dt><dd class="col-sm-7">@m.Supplier?.Name</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.UnitPrice)</dt><dd class="col-sm-7">@m.UnitPrice.ToString("C")</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.QuantityInStock)</dt><dd class="col-sm-7">@m.QuantityInStock</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.ReorderLevel)</dt><dd class="col-sm-7">@m.ReorderLevel</dd>
+                <dt class="col-sm-5">Stock value</dt><dd class="col-sm-7">@((m.UnitPrice * m.QuantityInStock).ToString("C"))</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.ExpiryDate)</dt><dd class="col-sm-7">@m.ExpiryDate.ToString("yyyy-MM-dd")</dd>
+                <dt class="col-sm-5">@Html.DisplayNameFor(x => x.Medicine.RequiresPrescription)</dt><dd class="col-sm-7">@(m.RequiresPrescription ? "Yes" : "No")</dd>
+            </dl>
+        </div></div>
+    </div>
+    <div class="col-lg-6">
+        <div class="card h-100"><div class="card-header fw-semibold">Recent stock movements</div>
+            <div class="table-responsive">
+                <table class="table table-sm mb-0">
+                    <thead><tr><th>When</th><th>Type</th><th class="text-end">Qty</th><th>By</th></tr></thead>
+                    <tbody>
+                    @foreach (var t in Model.RecentTransactions)
+                    {
+                        <tr title="@t.Notes">
+                            <td>@t.TransactionDateUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                            <td><partial name="_TypeBadge" model="t.Type" /></td>
+                            <td class="text-end">@t.Quantity</td>
+                            <td>@t.PerformedBy?.UserName</td>
+                        </tr>
+                    }
+                    @if (!Model.RecentTransactions.Any()) { <tr><td colspan="4" class="text-muted text-center">No movements recorded.</td></tr> }
+                    </tbody>
+                </table>
+            </div>
+            <div class="card-footer"><a asp-controller="StockTransactions" asp-action="Index" asp-route-MedicineId="@m.MedicineId">Full history</a></div>
+        </div>
+    </div>
+</div>

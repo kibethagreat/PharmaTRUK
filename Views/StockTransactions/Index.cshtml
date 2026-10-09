@@ -1,0 +1,61 @@
+@model StockTransactionIndexViewModel
+@{ ViewData["Title"] = "Stock movements"; }
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Stock movements <span class="text-muted fs-6">(@Model.TotalCount)</span></h1>
+    <a class="btn btn-success" asp-action="Create">+ Record movement</a>
+</div>
+
+<form method="get" asp-action="Index" class="card card-body mb-3">
+    <div class="row g-2">
+        <div class="col-12 col-md-4">
+            <label class="form-label">Medicine</label>
+            <select name="MedicineId" asp-items="Model.Medicines" class="form-select"><option value="">All medicines</option></select>
+        </div>
+        <div class="col-6 col-md-2">
+            <label class="form-label">Type</label>
+            <select name="Type" class="form-select">
+                <option value="">All</option>
+                @foreach (var type in Enum.GetValues<TransactionType>())
+                {
+                    <option value="@type" selected="@(Model.Filter.Type == type)">@type</option>
+                }
+            </select>
+        </div>
+        <div class="col-6 col-md-2"><label class="form-label">From</label><input type="date" name="From" value="@Model.Filter.From?.ToString("yyyy-MM-dd")" class="form-control" /></div>
+        <div class="col-6 col-md-2"><label class="form-label">To</label><input type="date" name="To" value="@Model.Filter.To?.ToString("yyyy-MM-dd")" class="form-control" /></div>
+        <div class="col-6 col-md-2 d-flex align-items-end gap-2">
+            <button class="btn btn-success" type="submit">Filter</button>
+            <a class="btn btn-outline-secondary" asp-action="Index">Reset</a>
+        </div>
+    </div>
+</form>
+
+<div class="table-responsive">
+<table class="table table-hover align-middle">
+    <thead class="table-light"><tr><th>When</th><th>Medicine</th><th>Type</th><th class="text-end">Qty</th><th class="d-none d-md-table-cell">Notes</th><th>By</th></tr></thead>
+    <tbody>
+    @foreach (var t in Model.Items)
+    {
+        <tr>
+            <td class="text-nowrap">@t.TransactionDateUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+            <td><a asp-controller="Medicines" asp-action="Details" asp-route-id="@t.MedicineId">@t.Medicine?.Name @t.Medicine?.Strength</a></td>
+            <td><partial name="_TypeBadge" model="t.Type" /></td>
+            <td class="text-end">@(t.Type.Sign() > 0 ? "+" : "-")@t.Quantity</td>
+            <td class="d-none d-md-table-cell">@t.Notes</td>
+            <td>@t.PerformedBy?.UserName</td>
+        </tr>
+    }
+    @if (!Model.Items.Any()) { <tr><td colspan="6" class="text-center text-muted py-4">No movements found.</td></tr> }
+    </tbody>
+</table>
+</div>
+@{
+    var pager = new Dictionary<string, string?>
+    {
+        ["Page"] = Model.Filter.Page.ToString(), ["TotalPages"] = Model.TotalPages.ToString(),
+        ["Controller"] = "StockTransactions", ["Action"] = "Index",
+        ["MedicineId"] = Model.Filter.MedicineId?.ToString(), ["Type"] = Model.Filter.Type?.ToString(),
+        ["From"] = Model.Filter.From?.ToString("yyyy-MM-dd"), ["To"] = Model.Filter.To?.ToString("yyyy-MM-dd")
+    };
+}
+<partial name="_Pager" model="pager" />

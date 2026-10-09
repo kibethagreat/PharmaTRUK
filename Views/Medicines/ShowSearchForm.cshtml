@@ -1,0 +1,10 @@
+@model MedicineSearchViewModel
+@{ ViewData["Title"] = "Advanced search"; }
+<h1 class="h3 mb-3">Advanced search</h1>
+<form asp-action="ShowSearchResults" method="post" class="card card-body">
+    <partial name="_Filters" model="Model" />
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Search</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+    </div>
+</form>

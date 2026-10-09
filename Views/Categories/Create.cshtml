@@ -1,0 +1,8 @@
+@model Category
+@{ ViewData["Title"] = "Add category"; }
+<h1 class="h3 mb-3">Add category</h1>
+<form asp-action="Create" class="card card-body" style="max-width:640px">
+    <partial name="_Form" model="Model" />
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-success">Save</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

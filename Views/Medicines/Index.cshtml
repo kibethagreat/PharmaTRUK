@@ -1,0 +1,76 @@
+@model MedicineIndexViewModel
+@{ ViewData["Title"] = "Medicines"; ViewData["Warn"] = Model.ExpiryWarningDays; }
+
+<div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+    <h1 class="h3 mb-0">Medicines <span class="text-muted fs-6">(@Model.TotalCount found)</span></h1>
+    <div class="d-flex gap-2">
+        <a class="btn btn-outline-secondary" asp-action="ShowSearchForm">Advanced search</a>
+        <a class="btn btn-success" asp-action="Create">+ Add medicine</a>
+    </div>
+</div>
+
+<form method="get" asp-action="Index" class="card card-body mb-3">
+    <partial name="_Filters" model="Model" />
+    <div class="mt-3 d-flex gap-2">
+        <button type="submit" class="btn btn-success">Apply</button>
+        <a asp-action="Index" class="btn btn-outline-secondary">Reset</a>
+    </div>
+</form>
+
+<div class="table-responsive">
+    <table class="table table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>Medicine</th>
+                <th class="d-none d-md-table-cell">Category</th>
+                <th class="d-none d-lg-table-cell">Supplier</th>
+                <th class="text-end">Price</th>
+                <th class="text-end">Stock</th>
+                <th>Expiry</th>
+                <th>Status</th>
+                <th class="text-end d-print-none">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var m in Model.Items)
+        {
+            <tr>
+                <td>
+                    <a asp-action="Details" asp-route-id="@m.MedicineId" class="fw-semibold text-decoration-none">@m.Name</a>
+                    <div class="small text-muted">@m.Strength &middot; @m.DosageForm &middot; @m.Sku</div>
+                </td>
+                <td class="d-none d-md-table-cell">@m.Category?.Name</td>
+                <td class="d-none d-lg-table-cell">@m.Supplier?.Name</td>
+                <td class="text-end">@m.UnitPrice.ToString("C")</td>
+                <td class="text-end">@m.QuantityInStock <span class="text-muted small">/ @m.ReorderLevel</span></td>
+                <td>@m.ExpiryDate.ToString("yyyy-MM-dd")</td>
+                <td><partial name="_StatusBadges" model="m" /></td>
+                <td class="text-end text-nowrap d-print-none">
+                    <a class="btn btn-sm btn-outline-success" asp-controller="StockTransactions" asp-action="Create" asp-route-medicineId="@m.MedicineId">Stock</a>
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Edit" asp-route-id="@m.MedicineId">Edit</a>
+                    @if (User.IsInRole(AppRoles.Admin))
+                    {
+                        <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@m.MedicineId">Delete</a>
+                    }
+                </td>
+            </tr>
+        }
+        @if (!Model.Items.Any())
+        {
+            <tr><td colspan="8" class="text-center text-muted py-4">No medicines match your search.</td></tr>
+        }
+        </tbody>
+    </table>
+</div>
+
+@{
+    var pager = new Dictionary<string, string?>
+    {
+        ["Page"] = Model.Filter.Page.ToString(), ["TotalPages"] = Model.TotalPages.ToString(),
+        ["Controller"] = "Medicines", ["Action"] = "Index",
+        ["Search"] = Model.Filter.Search, ["CategoryId"] = Model.Filter.CategoryId?.ToString(),
+        ["SupplierId"] = Model.Filter.SupplierId?.ToString(), ["Status"] = Model.Filter.Status.ToString(),
+        ["Sort"] = Model.Filter.Sort
+    };
+}
+<partial name="_Pager" model="pager" />

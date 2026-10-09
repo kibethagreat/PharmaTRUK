@@ -1,0 +1,11 @@
+@model Medicine
+@{ ViewData["Title"] = "Delete medicine"; }
+<h1 class="h3 mb-3 text-danger">Delete medicine</h1>
+<div class="alert alert-warning">
+    Are you sure you want to delete <strong>@Model.Name @Model.Strength</strong> (@Model.Sku)?
+    This also removes its <strong>@ViewData["HistoryCount"]</strong> stock-movement record(s) and cannot be undone.
+</div>
+<form asp-action="Delete" asp-route-id="@Model.MedicineId" method="post">
+    <button type="submit" class="btn btn-danger">Yes, delete</button>
+    <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+</form>

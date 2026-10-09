@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 600" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+<rect width="1160" height="600" fill="#ffffff"/>
+<text x="30" y="24" font-size="18" font-weight="bold" fill="#146c43">PharmaTrack - Entity Relationship Diagram</text>
+<rect x="30" y="48" width="300" height="106" rx="6" fill="#f8f9fa" stroke="#198754" stroke-width="1.5"/>
+<rect x="30" y="48" width="300" height="34" rx="6" fill="#198754"/>
+<text x="180.0" y="70" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Categories</text>
+<text x="40" y="98" fill="#b02a37" font-weight="bold" font-size="11">PK</text>
+<text x="70" y="98" font-weight="bold">CategoryId</text>
+<text x="320" y="98" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="40" y="120" fill="#fd7e14" font-weight="bold" font-size="11">UQ</text>
+<text x="70" y="120">Name</text>
+<text x="320" y="120" text-anchor="end" fill="#6c757d" font-size="11">TEXT(80)</text>
+<text x="70" y="142">Description</text>
+<text x="320" y="142" text-anchor="end" fill="#6c757d" font-size="11">TEXT(250)</text>
+<rect x="30" y="298" width="300" height="172" rx="6" fill="#f8f9fa" stroke="#198754" stroke-width="1.5"/>
+<rect x="30" y="298" width="300" height="34" rx="6" fill="#198754"/>
+<text x="180.0" y="320" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Suppliers</text>
+<text x="40" y="348" fill="#b02a37" font-weight="bold" font-size="11">PK</text>
+<text x="70" y="348" font-weight="bold">SupplierId</text>
+<text x="320" y="348" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="40" y="370" fill="#fd7e14" font-weight="bold" font-size="11">UQ</text>
+<text x="70" y="370">Name</text>
+<text x="320" y="370" text-anchor="end" fill="#6c757d" font-size="11">TEXT(120)</text>
+<text x="70" y="392">ContactPerson</text>
+<text x="320" y="392" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="70" y="414">Phone</text>
+<text x="320" y="414" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="70" y="436">Email</text>
+<text x="320" y="436" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="70" y="458">Address</text>
+<text x="320" y="458" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<rect x="390" y="48" width="300" height="348" rx="6" fill="#f8f9fa" stroke="#198754" stroke-width="1.5"/>
+<rect x="390" y="48" width="300" height="34" rx="6" fill="#198754"/>
+<text x="540.0" y="70" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">Medicines</text>
+<text x="400" y="98" fill="#b02a37" font-weight="bold" font-size="11">PK</text>
+<text x="430" y="98" font-weight="bold">MedicineId</text>
+<text x="680" y="98" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="430" y="120">Name</text>
+<text x="680" y="120" text-anchor="end" fill="#6c757d" font-size="11">TEXT(150)</text>
+<text x="430" y="142">GenericName</text>
+<text x="680" y="142" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="400" y="164" fill="#fd7e14" font-weight="bold" font-size="11">UQ</text>
+<text x="430" y="164">Sku</text>
+<text x="680" y="164" text-anchor="end" fill="#6c757d" font-size="11">TEXT(30)</text>
+<text x="430" y="186">DosageForm</text>
+<text x="680" y="186" text-anchor="end" fill="#6c757d" font-size="11">TEXT (enum)</text>
+<text x="430" y="208">Strength</text>
+<text x="680" y="208" text-anchor="end" fill="#6c757d" font-size="11">TEXT(40)</text>
+<text x="400" y="230" fill="#0d6efd" font-weight="bold" font-size="11">FK</text>
+<text x="430" y="230">CategoryId</text>
+<text x="680" y="230" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="400" y="252" fill="#0d6efd" font-weight="bold" font-size="11">FK</text>
+<text x="430" y="252">SupplierId</text>
+<text x="680" y="252" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="430" y="274">UnitPrice</text>
+<text x="680" y="274" text-anchor="end" fill="#6c757d" font-size="11">DECIMAL(10,2) >0</text>
+<text x="430" y="296">QuantityInStock</text>
+<text x="680" y="296" text-anchor="end" fill="#6c757d" font-size="11">INTEGER >=0</text>
+<text x="430" y="318">ReorderLevel</text>
+<text x="680" y="318" text-anchor="end" fill="#6c757d" font-size="11">INTEGER >=0</text>
+<text x="430" y="340">ExpiryDate</text>
+<text x="680" y="340" text-anchor="end" fill="#6c757d" font-size="11">DATE</text>
+<text x="430" y="362">RequiresPrescription</text>
+<text x="680" y="362" text-anchor="end" fill="#6c757d" font-size="11">BOOL</text>
+<text x="430" y="384">CreatedAtUtc</text>
+<text x="680" y="384" text-anchor="end" fill="#6c757d" font-size="11">DATETIME</text>
+<rect x="830" y="48" width="300" height="194" rx="6" fill="#f8f9fa" stroke="#198754" stroke-width="1.5"/>
+<rect x="830" y="48" width="300" height="34" rx="6" fill="#198754"/>
+<text x="980.0" y="70" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">StockTransactions</text>
+<text x="840" y="98" fill="#b02a37" font-weight="bold" font-size="11">PK</text>
+<text x="870" y="98" font-weight="bold">StockTransactionId</text>
+<text x="1120" y="98" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="840" y="120" fill="#0d6efd" font-weight="bold" font-size="11">FK</text>
+<text x="870" y="120">MedicineId</text>
+<text x="1120" y="120" text-anchor="end" fill="#6c757d" font-size="11">INTEGER</text>
+<text x="870" y="142">Type</text>
+<text x="1120" y="142" text-anchor="end" fill="#6c757d" font-size="11">TEXT (enum)</text>
+<text x="870" y="164">Quantity</text>
+<text x="1120" y="164" text-anchor="end" fill="#6c757d" font-size="11">INTEGER >0</text>
+<text x="870" y="186">Notes</text>
+<text x="1120" y="186" text-anchor="end" fill="#6c757d" font-size="11">TEXT(250)</text>
+<text x="870" y="208">TransactionDateUtc</text>
+<text x="1120" y="208" text-anchor="end" fill="#6c757d" font-size="11">DATETIME</text>
+<text x="840" y="230" fill="#0d6efd" font-weight="bold" font-size="11">FK</text>
+<text x="870" y="230">PerformedByUserId</text>
+<text x="1120" y="230" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<rect x="830" y="358" width="300" height="150" rx="6" fill="#f8f9fa" stroke="#6c757d" stroke-width="1.5"/>
+<rect x="830" y="358" width="300" height="34" rx="6" fill="#6c757d"/>
+<text x="980.0" y="380" text-anchor="middle" fill="#fff" font-weight="bold" font-size="14">AspNetUsers (Identity)</text>
+<text x="840" y="408" fill="#b02a37" font-weight="bold" font-size="11">PK</text>
+<text x="870" y="408" font-weight="bold">Id</text>
+<text x="1120" y="408" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="870" y="430">UserName</text>
+<text x="1120" y="430" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="870" y="452">Email</text>
+<text x="1120" y="452" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="870" y="474">PasswordHash</text>
+<text x="1120" y="474" text-anchor="end" fill="#6c757d" font-size="11">TEXT</text>
+<text x="870" y="496">...</text>
+<text x="1120" y="496" text-anchor="end" fill="#6c757d" font-size="11">(Identity columns)</text>
+<path d="M330,93 C360.0,93 360.0,225 390,225" fill="none" stroke="#343a40" stroke-width="1.6"/>
+<text x="338" y="87" font-weight="bold">1</text>
+<text x="382" y="219" text-anchor="end" font-weight="bold">N</text>
+<text x="360" y="150" text-anchor="middle" fill="#495057" font-size="11" font-style="italic">classifies</text>
+<path d="M330,343 C360.0,343 360.0,247 390,247" fill="none" stroke="#343a40" stroke-width="1.6"/>
+<text x="338" y="337" font-weight="bold">1</text>
+<text x="382" y="241" text-anchor="end" font-weight="bold">N</text>
+<text x="360" y="380" text-anchor="middle" fill="#495057" font-size="11" font-style="italic">supplies</text>
+<path d="M690,93 C760.0,93 760.0,115 830,115" fill="none" stroke="#343a40" stroke-width="1.6"/>
+<text x="698" y="87" font-weight="bold">1</text>
+<text x="822" y="109" text-anchor="end" font-weight="bold">N</text>
+<text x="760" y="79" text-anchor="middle" fill="#495057" font-size="11" font-style="italic">has ledger rows</text>
+<line x1="980" y1="358" x2="980" y2="242" stroke="#343a40" stroke-width="1.6"/>
+<text x="988" y="352" font-weight="bold">1</text><text x="988" y="258" font-weight="bold">N</text>
+<text x="1010" y="304.0" fill="#495057" font-size="11" font-style="italic">records</text>
+<text x="30" y="540" font-size="12" fill="#495057">PK = primary key, FK = foreign key, UQ = unique index.</text>
+<text x="30" y="558" font-size="12" fill="#495057">Delete rules: Medicines -> Categories / Suppliers = RESTRICT; StockTransactions -> Medicines = CASCADE; StockTransactions -> AspNetUsers = RESTRICT.</text>
+<text x="30" y="576" font-size="12" fill="#495057">Roles (Admin, Pharmacist) live in the standard Identity tables AspNetRoles / AspNetUserRoles.</text>
+</svg>

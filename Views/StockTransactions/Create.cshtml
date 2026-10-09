@@ -1,0 +1,31 @@
+@model StockMovementViewModel
+@{ ViewData["Title"] = "Record stock movement"; }
+<h1 class="h3 mb-3">Record stock movement</h1>
+<form asp-action="Create" class="card card-body" style="max-width:720px">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+    <div class="mb-3">
+        <label asp-for="MedicineId" class="form-label"></label>
+        <select asp-for="MedicineId" asp-items="Model.Medicines" class="form-select"><option value="0">-- Select medicine --</option></select>
+        <span asp-validation-for="MedicineId" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Type" class="form-label"></label>
+            <select asp-for="Type" asp-items="Html.GetEnumSelectList<TransactionType>()" class="form-select"></select>
+            <div class="form-text">Received / Returned add stock; Dispensed / WrittenOff remove stock.</div>
+            <span asp-validation-for="Type" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Quantity" class="form-label"></label>
+            <input asp-for="Quantity" class="form-control" type="number" min="1" />
+            <span asp-validation-for="Quantity" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Notes" class="form-label"></label>
+        <input asp-for="Notes" class="form-control" placeholder="Optional: invoice no., reason, patient reference..." />
+        <span asp-validation-for="Notes" class="text-danger"></span>
+    </div>
+    <div class="d-flex gap-2"><button type="submit" class="btn btn-success">Save movement</button><a asp-action="Index" class="btn btn-outline-secondary">Cancel</a></div>
+</form>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -1,0 +1,30 @@
+@* Shared search controls. Model: MedicineSearchViewModel *@
+@model MedicineSearchViewModel
+<div class="row g-2">
+    <div class="col-12 col-md-4">
+        <label asp-for="Filter.Search" class="form-label">Search</label>
+        <input asp-for="Filter.Search" class="form-control" placeholder="Name, generic name or SKU" />
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Filter.CategoryId" class="form-label">Category</label>
+        <select asp-for="Filter.CategoryId" asp-items="Model.Categories" class="form-select"><option value="">All</option></select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Filter.SupplierId" class="form-label">Supplier</label>
+        <select asp-for="Filter.SupplierId" asp-items="Model.Suppliers" class="form-select"><option value="">All</option></select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Filter.Status" class="form-label">Status</label>
+        <select asp-for="Filter.Status" asp-items="Html.GetEnumSelectList<StockStatus>()" class="form-select"></select>
+    </div>
+    <div class="col-6 col-md-2">
+        <label asp-for="Filter.Sort" class="form-label">Sort by</label>
+        <select asp-for="Filter.Sort" class="form-select">
+            <option value="">Name (A-Z)</option>
+            <option value="name_desc">Name (Z-A)</option>
+            <option value="expiry">Expiry (soonest)</option>
+            <option value="stock">Stock (lowest)</option>
+            <option value="stock_desc">Stock (highest)</option>
+        </select>
+    </div>
+</div>

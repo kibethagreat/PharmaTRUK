@@ -1,0 +1,19 @@
+@model MedicineAlertTable
+<div class="card mb-4 border-@Model.CssClass">
+    <div class="card-header fw-semibold">@Model.Title (@Model.Items.Count)</div>
+    <div class="table-responsive"><table class="table table-sm mb-0">
+        <thead><tr><th>Medicine</th><th>SKU</th><th>Supplier</th><th class="text-end">Stock</th><th class="text-end">Reorder at</th><th>Expiry</th></tr></thead>
+        <tbody>
+        @foreach (var m in Model.Items)
+        {
+            <tr>
+                <td><a asp-controller="Medicines" asp-action="Details" asp-route-id="@m.MedicineId">@m.Name @m.Strength</a></td>
+                <td>@m.Sku</td><td>@m.Supplier?.Name</td>
+                <td class="text-end">@m.QuantityInStock</td><td class="text-end">@m.ReorderLevel</td>
+                <td>@m.ExpiryDate.ToString("yyyy-MM-dd")</td>
+            </tr>
+        }
+        @if (!Model.Items.Any()) { <tr><td colspan="6" class="text-muted text-center">@Model.EmptyMessage</td></tr> }
+        </tbody>
+    </table></div>
+</div>

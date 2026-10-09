@@ -1,0 +1,29 @@
+@* Generic pager. Model: PagerModel (see bottom of Index views) *@
+@model Dictionary<string, string?>
+@{
+    int page = int.Parse(Model["Page"]!);
+    int total = int.Parse(Model["TotalPages"]!);
+    string action = Model["Action"]!;
+    string controller = Model["Controller"]!;
+    var route = Model.Where(kv => kv.Key is not ("Page" or "TotalPages" or "Action" or "Controller") && !string.IsNullOrEmpty(kv.Value))
+                     .ToDictionary(kv => kv.Key, kv => kv.Value!);
+}
+@if (total > 1)
+{
+    <nav aria-label="Page navigation" class="d-print-none">
+        <ul class="pagination justify-content-center flex-wrap">
+            <li class="page-item @(page <= 1 ? "disabled" : "")">
+                <a class="page-link" asp-controller="@controller" asp-action="@action" asp-all-route-data="@route" asp-route-Page="@(page - 1)">Previous</a>
+            </li>
+            @for (int i = 1; i <= total; i++)
+            {
+                <li class="page-item @(i == page ? "active" : "")">
+                    <a class="page-link" asp-controller="@controller" asp-action="@action" asp-all-route-data="@route" asp-route-Page="@i">@i</a>
+                </li>
+            }
+            <li class="page-item @(page >= total ? "disabled" : "")">
+                <a class="page-link" asp-controller="@controller" asp-action="@action" asp-all-route-data="@route" asp-route-Page="@(page + 1)">Next</a>
+            </li>
+        </ul>
+    </nav>
+}

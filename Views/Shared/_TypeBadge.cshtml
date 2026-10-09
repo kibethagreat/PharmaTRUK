@@ -1,0 +1,11 @@
+@model TransactionType
+@{
+    var css = Model switch
+    {
+        TransactionType.Received => "bg-success",
+        TransactionType.Returned => "bg-info text-dark",
+        TransactionType.Dispensed => "bg-primary",
+        _ => "bg-danger"
+    };
+}
+<span class="badge @css">@Model</span>

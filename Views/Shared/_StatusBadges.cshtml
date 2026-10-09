@@ -1,0 +1,8 @@
+@* Shows stock / expiry badges for one medicine. Model: Medicine. ViewData["Warn"] = days *@
+@model Medicine
+@{ var warnDays = ViewData["Warn"] as int? ?? 90; }
+@if (Model.IsExpired) { <span class="badge bg-danger">Expired</span> }
+else if (Model.ExpiryDate.Date <= DateTime.Today.AddDays(warnDays)) { <span class="badge bg-warning text-dark">Expiring soon</span> }
+@if (Model.IsOutOfStock) { <span class="badge bg-danger">Out of stock</span> }
+else if (Model.IsLowStock) { <span class="badge bg-warning text-dark">Low stock</span> }
+@if (Model.RequiresPrescription) { <span class="badge bg-info text-dark">Rx</span> }
